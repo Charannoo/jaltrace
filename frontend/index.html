@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JalTrace · Every voice is a sensor</title>
+  <meta name="description" content="Voice-first water network fault localisation: residents speak, JalTrace finds the broken pipe." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z' fill='%2322D3EE'/></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><path d="M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z"/></svg>
+      <div>
+        <h1>JalTrace</h1>
+        <p class="tag">Every voice is a sensor</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge" id="engineBadge" title="Hydraulic engine">engine…</span>
+      <span class="badge" id="aiBadge" title="Speech understanding">parser…</span>
+    </div>
+    <div class="demo">
+      <label for="scenarioSel" class="sr">Demo scenario</label>
+      <select id="scenarioSel">
+        <option value="random">Demo: random hidden pipe failure</option>
+        <option value="">Live mode: no hidden fault</option>
+      </select>
+      <button id="startBtn" class="btn primary">Start incident</button>
+      <button id="revealBtn" class="btn ghost" title="Show the hidden true fault">Reveal truth</button>
+    </div>
+  </header>
+
+  <main class="grid" id="grid">
+    <!-- RESIDENT -->
+    <section class="panel resident" id="residentPanel" aria-label="Resident voice app">
+      <div class="phone">
+        <div class="phone-head">
+          <span class="dot"></span><span>JalTrace · resident</span>
+        </div>
+        <label class="field">
+          <span>Speaking as</span>
+          <select id="householdSel"></select>
+        </label>
+        <div class="who" id="whoCard"></div>
+
+        <div class="call hidden" id="callCard" role="alert">
+          <div class="call-top"><span class="ring"></span> Incoming voice question from your water board</div>
+          <p class="question" id="questionText"></p>
+          <div class="call-actions">
+            <button class="btn ghost small" id="replayBtn">🔊 Replay</button>
+            <button class="btn ghost small" id="simBtn" title="For judges without a second person: answer as this resident would, given the hidden fault">Auto-answer (judge mode)</button>
+          </div>
+        </div>
+
+        <button class="mic" id="micBtn" aria-label="Hold to speak">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg>
+        </button>
+        <p class="mic-hint" id="micHint">Tap and tell us about your water</p>
+        <div class="langs" role="radiogroup" aria-label="Speech language">
+          <button data-lang="te" class="lang">తెలుగు</button>
+          <button data-lang="hi" class="lang">हिंदी</button>
+          <button data-lang="en" class="lang">English</button>
+        </div>
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+        <div class="understood" id="understood"></div>
+        <div class="chips" id="chips"></div>
+        <form class="typed" id="typedForm">
+          <input id="typedInput" placeholder="Or type what you would say…" autocomplete="off" />
+          <button class="btn small">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="panel mapwrap" aria-label="Network map">
+      <div class="map-head">
+        <h2>Jal Colony distribution network</h2>
+        <div class="legend">
+          <span><i class="lg none"></i>No water</span>
+          <span><i class="lg low"></i>Low pressure</span>
+          <span><i class="lg normal"></i>Normal</span>
+          <span><i class="lg heat"></i>Likely fault</span>
+          <span><i class="lg ask"></i>Ask next</span>
+        </div>
+      </div>
+      <svg id="map" viewBox="0 0 1000 720" role="img" aria-label="Pipe network with fault probability heatmap"></svg>
+      <div class="banner hidden" id="banner"></div>
+    </section>
+
+    <!-- OPERATOR -->
+    <section class="panel operator" aria-label="Operator console">
+      <h2>Operator console</h2>
+      <div class="meter">
+        <div class="meter-top"><span>Uncertainty</span><b id="bits">–</b></div>
+        <div class="bar"><div id="bitsBar"></div></div>
+        <p class="sub" id="hypText">–</p>
+      </div>
+
+      <div class="card ask" id="askCard">
+        <h3>Whom to ask next</h3>
+        <div id="askBody" class="muted">Waiting for the first voice report…</div>
+        <div class="row">
+          <button class="btn primary" id="callBtn" disabled>📞 Ask by voice</button>
+          <button class="btn ghost" id="autoBtn" disabled title="Keep asking the most informative household until the fault is found">Auto-investigate</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Most likely failures</h3>
+        <ol id="suspects" class="suspects"></ol>
+      </div>
+
+      <div class="card">
+        <h3>Voice reports</h3>
+        <ul id="feed" class="feed"><li class="muted">No reports yet.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Water network simulated with WNTR (US EPA) · Speech via your browser · Runs without API keys ·
+    <a href="/docs" target="_blank" rel="noopener">API</a>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

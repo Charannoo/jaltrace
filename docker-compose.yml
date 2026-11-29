@@ -1,0 +1,16 @@
+services:
+  jaltrace:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-python:3.12-slim}
+    image: jaltrace:latest
+    container_name: jaltrace
+    ports:
+      - "8000:8000"
+    environment:
+      # All optional. The app starts and the full voice flow works with none of these set.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    restart: unless-stopped
