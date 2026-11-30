@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JalTrace · Pitch deck · Build for Bharat Round 2</title>
+<style>
+@font-face { font-family: "Noto Sans Telugu"; src: url("../../frontend/fonts/NotoSansTelugu.ttf") format("truetype"); unicode-range: U+0C00-0C7F, U+200C-200D; }
+@page { size: 1280px 720px; margin: 0; }
+:root { --void:#0D0D1A; --panel:#14142A; --panel2:#1B1B36; --line:#2A2A4A; --ghost:#F4F3FF; --muted:#A9A7CC; --violet:#7C3AED; --violet2:#A78BFA; --water:#22D3EE; --amber:#FCD34D; --red:#FCA5A5; --green:#86EFAC; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--void); }
+body { font-family: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif; color: var(--ghost); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1280px; height: 720px; padding: 56px 72px 44px; position: relative; overflow: hidden; page-break-after: always; break-after: page;
+  background: radial-gradient(900px 420px at 0% 0%, rgba(124,58,237,.16), transparent 60%), var(--void); display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.kicker { font-size: 15px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--violet2); margin: 0 0 10px; }
+h1 { font-size: 46px; line-height: 1.12; margin: 0 0 22px; font-weight: 700; }
+h2 { font-size: 20px; margin: 0 0 8px; color: var(--water); font-weight: 700; }
+p, li, td, th { font-size: 19px; line-height: 1.45; }
+p { margin: 0 0 12px; }
+ul { margin: 0; padding-left: 22px; } li { margin: 0 0 7px; }
+.muted { color: var(--muted); }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 20px; display: flex; justify-content: space-between; font-size: 12.5px; color: #77759C; }
+.foot .syn { color: var(--amber); letter-spacing: 1.4px; font-weight: 700; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.card.hl { border-color: rgba(124,58,237,.7); }
+.card p, .card li { font-size: 17.5px; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; color: var(--violet2); font-size: 15px; letter-spacing: .6px; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 16.5px; }
+td b { color: var(--ghost); }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 1px; border-radius: 6px; padding: 3px 9px; border: 1px solid; margin-right: 6px; }
+.tag.live { color: var(--green); border-color: rgba(134,239,172,.5); }
+.tag.typed { color: #C4B5FD; border-color: rgba(196,181,253,.5); }
+.tag.sim { color: var(--amber); border-color: rgba(252,211,77,.55); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 6px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--violet); border-radius: 12px; padding: 16px; }
+.step .n { color: var(--violet2); font-weight: 700; font-size: 14px; letter-spacing: 1px; }
+.step b { display: block; font-size: 18px; margin: 4px 0 6px; }
+.step p { font-size: 15.5px; line-height: 1.4; margin: 0; color: var(--muted); }
+.quote { font-size: 21px; border-left: 3px solid var(--water); padding: 4px 0 4px 16px; margin: 6px 0 14px; }
+.big { font-size: 54px; font-weight: 700; color: var(--water); line-height: 1; }
+.num { display: flex; gap: 16px; align-items: baseline; }
+.phase { border-left: 3px solid var(--violet); padding-left: 14px; }
+.phase h2 { margin-bottom: 4px; }
+.phase p, .phase li { font-size: 16px; }
+.title-slide { justify-content: center; padding-left: 110px; }
+.title-slide h1 { font-size: 92px; margin: 0; letter-spacing: 1px; }
+.title-slide .tagline { font-size: 32px; color: var(--violet2); margin: 14px 0 8px; }
+.drop { width: 74px; height: 74px; fill: var(--water); vertical-align: -6px; margin-right: 14px; }
+.tight p, .tight li { font-size: 16.5px; }
+.tight td { font-size: 15px; padding: 6px 9px; }
+.tight h1 { margin-bottom: 16px; }
+.tight .card p, .tight .card li { font-size: 16px; }
+.chip { display: inline-block; margin-top: 30px; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: var(--amber); border: 1px solid rgba(245,158,11,.55); border-radius: 8px; padding: 6px 13px; }
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide title-slide">
+  <h1><svg class="drop" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z"/></svg>JalTrace</h1>
+  <p class="tagline">Every voice is a sensor. Ask the right household next.</p>
+  <p style="font-size:23px">Voice-first water fault triage in Telugu, Hindi and English: residents speak, JalTrace confirms what it heard, asks the most informative household next, and tells the water-board operator which pipe group to inspect first.</p>
+  <p class="muted" style="font-size:18px">Scaler × Wispr Flow · Build for Bharat · Round 2 · Theme 01: Public infrastructure and civic services</p>
+  <p class="muted" style="font-size:18px">Code: github.com/Charannoo/jaltrace · Runs with <b>docker compose up</b>, no API keys</p>
+  <div><span class="chip">WORKING PROTOTYPE · SYNTHETIC NETWORK · SIMULATED FAULTS</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h1>When the tap runs dry, the water board learns <i>who</i> has a problem, not <i>which pipe</i> failed.</h1>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Residents phone a call centre or file an app complaint. Each becomes a free-text ticket or a pin on a map.</li>
+        <li>Tickets say "no water at Door 2, Kaveri St". They do not say which pipe segment or leak explains the pattern of complaints.</li>
+        <li>Operators wait for more complaints and send crews to inspect lane by lane, while households stay without water.</li>
+        <li>Households that report <b>normal</b> water are never asked, yet "my tap is fine" is exactly what rules a pipe out.</li>
+      </ul>
+    </div>
+    <div class="card hl">
+      <h2>Who is hit hardest</h2>
+      <p>The people at home when supply fails (older residents, homemakers, daily-wage households) are often the least comfortable typing English into an app or navigating a complaint form.</p>
+      <p>They can describe the problem instantly in their own language: <span style="font-family:'Noto Sans Telugu'">"ఉదయం నుండి నీళ్లు రావడం లేదు"</span>, "सुबह से पानी बिल्कुल नहीं आ रहा", "water is very weak".</p>
+      <p class="muted" style="margin:0">Voice is the natural input. The problem is turning voice into evidence an engineer can act on.</p>
+    </div>
+  </div>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>2</span></div>
+</section>
+
+<!-- 3 USERS -->
+<section class="slide">
+  <p class="kicker">Our users</p>
+  <h1>Two users, one loop: residents speak, operators decide.</h1>
+  <div class="cols">
+    <div class="card">
+      <h2>Residents (the sensors)</h2>
+      <ul>
+        <li>Households in colonies served by municipal water boards (for example HMWSSB in Hyderabad).</li>
+        <li>Speak Telugu, Hindi, English or code-mixed Hinglish / Tenglish.</li>
+        <li>Today: any phone or laptop browser (Chrome / Edge for voice; typing and tapping everywhere).</li>
+        <li>Need: report in seconds, in their language, and know their report was understood correctly.</li>
+        <li>Get: a short spoken conversation, a read-back of what was understood, and the chance to correct it.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Water-board operators and section engineers</h2>
+      <ul>
+        <li>Decide where to send a limited number of repair crews during a supply failure.</li>
+        <li>Need: which pipe group to inspect first, how sure the system is, and why.</li>
+        <li>Get: a live map of model-estimated fault likelihood; the next household to ask and why; a recommendation only when evidence is strong; an explicit hold or "operator review" when it is not.</li>
+        <li>Stay in control: the system recommends, a person dispatches.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>3</span></div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="slide">
+  <p class="kicker">The solution</p>
+  <h1>Turn spoken complaints into confirmed diagnostic evidence.</h1>
+  <div class="steps">
+    <div class="step"><span class="n">1 · SPEAK</span><b>Resident speaks freely</b><p>Telugu, Hindi or English. Transcript and extracted fields appear: no water / low pressure / normal, since when, muddy water.</p></div>
+    <div class="step"><span class="n">2 · CONFIRM</span><b>Read back, confirm by voice</b><p>JalTrace speaks its interpretation in the resident's language. "Yes", "no", or a correction such as "no, it is low pressure". Tap and text as fallback.</p></div>
+    <div class="step"><span class="n">3 · CHECK</span><b>Is this supply time?</b><p>For no water or low pressure, JalTrace asks whether water is normally supplied now. A scheduled shutdown is not a pipe fault.</p></div>
+    <div class="step"><span class="n">4 · ASK NEXT</span><b>The right household next</b><p>It picks the household whose answer would best split the remaining failure hypotheses (expected information gain) and asks them by voice.</p></div>
+    <div class="step"><span class="n">5 · DECIDE</span><b>Inspect first, or hold</b><p>A pipe group is recommended only when transparent gates pass. Otherwise: on hold, no fault, or operator review, with the reason.</p></div>
+  </div>
+  <p style="margin-top:24px" class="quote">Only confirmed and eligible observations enter the model. Unconfirmed speech, "I don't know", and reports outside supply hours never move the diagnosis.</p>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>4</span></div>
+</section>
+
+<!-- 5 WHY VOICE-FIRST -->
+<section class="slide">
+  <p class="kicker">Why voice-first, not voice-enabled</p>
+  <h1>Without voice there is no data. The spoken answers are the sensor readings.</h1>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>The system starts the conversation.</b> It does not wait for complaints; it asks a specific household a specific spoken question chosen to be as informative as possible.</li>
+        <li><b>Voice in, voice out, in the resident's language.</b> The question and the read-back are spoken; the answer is spoken back.</li>
+        <li><b>Confirmation is part of the voice loop.</b> A misheard word is corrected by voice before it becomes evidence.</li>
+        <li><b>"My water is fine" counts.</b> Normal reports from asked households rule pipes out, which typed complaint systems never collect.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Handled honestly</h2>
+      <ul>
+        <li>Unsupported browser, blocked microphone, page not on HTTPS, or no Telugu / Hindi voice installed: the app says so and falls back to text and tap. It never reads Telugu with an English voice.</li>
+        <li>Every report is labelled <span class="tag live">LIVE VOICE</span><span class="tag typed">TYPED</span>or<span class="tag sim">SIMULATED</span> in the UI, log and counters. Simulated demo answers are tracked by the server and can never be relabelled as live.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>5</span></div>
+</section>
+
+<!-- 6 HOW IT WORKS -->
+<section class="slide tight">
+  <p class="kicker">How it works</p>
+  <h1>Hydraulic simulation + Bayesian evidence + information gain.</h1>
+  <div class="cols3">
+    <div class="card"><h2>1. Simulate every failure</h2><p>The network is modelled with WNTR, the US EPA's open-source water network simulator (pressure-dependent demand). Every pipe break and junction leak is simulated in advance: 62 scenarios, 51 noticeable at the tap. Each predicts what every household should experience.</p></div>
+    <div class="card"><h2>2. Update on confirmed evidence</h2><p>Residents are imperfect sensors, so each report is weighed with a noise model. One current report per household; the posterior is recomputed from the prior every time, so repeating a complaint never inflates confidence and order does not matter.</p></div>
+    <div class="card"><h2>3. Choose the next question</h2><p>For every household not yet asked, JalTrace computes how much its answer is expected to reduce uncertainty (in bits) and asks the best one. The operator sees the predicted answer split and why that household was chosen.</p></div>
+  </div>
+  <p style="margin-top:22px">Faults that tap-level reports cannot tell apart (for example a lane-entry break versus a leak just after it) are grouped and shown together as one candidate group, never as false precision. Muddy water is shown as a separate quality warning, because the hydraulic model does not simulate water quality.</p>
+  <p class="muted">Stack: FastAPI (Python), vanilla JavaScript with no build step, browser Web Speech API, keyless trilingual parser with optional Gemini, Docker Compose.</p>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>6</span></div>
+</section>
+
+<!-- 7 GATES -->
+<section class="slide tight">
+  <p class="kicker">Honest output</p>
+  <h1>It recommends a pipe group only when the evidence supports it.</h1>
+  <table>
+    <tr><th style="width:52%">Situation</th><th>What the operator sees</th></tr>
+    <tr><td>No confirmed report yet</td><td>Waiting for a confirmed report</td></tr>
+    <tr><td>No-water reports, but resident says it is not supply time, or is unsure</td><td><b>Diagnosis on hold: supply not verified.</b> Held reports never enter the model.</td></tr>
+    <tr><td>Every confirmed report says water is normal</td><td><b>No pipe recommended</b></td></tr>
+    <tr><td>More than one report contradicts the leading candidate (and over 20% of reports)</td><td><b>Operator review required: conflicting reports</b></td></tr>
+    <tr><td>No household left that would add information, gates not met</td><td><b>Operator review required: insufficient evidence</b></td></tr>
+    <tr><td>Model-estimated confidence ≥ 80%, ≥ 3 households, ≥ 1 confirmed abnormal report, conflicts within limit</td><td><b>Inspect this pipe group first</b>, with every indistinguishable candidate listed</td></tr>
+  </table>
+  <p style="margin-top:16px" class="muted">Thresholds are fixed and documented design choices, not yet calibrated on field data. Probabilities are labelled "model-estimated confidence", not verified certainty. In demo mode the injected fault stays hidden until the operator explicitly reveals it.</p>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>7</span></div>
+</section>
+
+<!-- 8 RESULTS -->
+<section class="slide">
+  <p class="kicker">Results so far (simulated)</p>
+  <h1>Asking the right household beats asking at random.</h1>
+  <div class="cols" style="grid-template-columns: 1.35fr 1fr">
+    <div>
+      <table>
+        <tr><th>Strategy</th><th>Answers</th><th>Correct</th><th>Wrong</th><th>No rec.</th><th>Reports</th></tr>
+        <tr><td><b>Information gain</b></td><td>truthful</td><td><b>100%</b></td><td>0%</td><td>0%</td><td><b>5.7</b></td></tr>
+        <tr><td>Random households</td><td>truthful</td><td>26%</td><td>0%</td><td>74%</td><td>13.5</td></tr>
+        <tr><td><b>Information gain</b></td><td>noisy</td><td><b>66%</b></td><td>10%</td><td>24%</td><td>8.2</td></tr>
+        <tr><td>Random households</td><td>noisy</td><td>17%</td><td>1%</td><td>82%</td><td>14.1</td></tr>
+      </table>
+      <p class="muted" style="margin-top:12px;font-size:15.5px">Every one of the 51 detectable failure scenarios used as the hidden fault, starting from one complaint, 15-report budget, 5 seeds, with the gates on. "Correct" means the recommended candidate group contains the injected fault.</p>
+    </div>
+    <div class="card">
+      <h2>Read this carefully</h2>
+      <ul>
+        <li>These are <b>in-model simulation</b> results on a <b>synthetic</b> network, with simulated residents. They are not field accuracy.</li>
+        <li>With noisy answers, 10% of runs still end in a wrong recommendation. The gates reduce wrong calls; they do not eliminate them.</li>
+        <li>Tested in software: 127 automated tests, a clean Docker start with no keys, and scripted browser checks of the confirm flow.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>8</span></div>
+</section>
+
+<!-- 9 DEPENDENCIES -->
+<section class="slide tight">
+  <p class="kicker">What it depends on</p>
+  <h1>Dependencies, costs and how each risk is handled.</h1>
+  <table>
+    <tr><th style="width:24%">Dependency</th><th style="width:28%">Used for</th><th>Cost / risk and mitigation</th></tr>
+    <tr><td><b>Browser speech recognition</b> (Web Speech API, te-IN / hi-IN / en-IN)</td><td>Turning speech into text</td><td>Free, no key. Chrome sends audio to Google and needs internet; not in Firefox. Mitigation: typed and tap input; plan a self-hosted Indic ASR (e.g. AI4Bharat models) or Bhashini.</td></tr>
+    <tr><td><b>Browser speech synthesis</b></td><td>Speaking questions and read-backs</td><td>Free. Telugu / Hindi voices are missing on some devices; detected and announced, text always shown. Production: IVR prompts recorded or synthesised server-side.</td></tr>
+    <tr><td><b>Utility network model</b> (EPANET / GIS) and <b>supply schedule</b></td><td>Simulating real failures; knowing when water is due</td><td>The biggest dependency for real use: needs a water-board partner and data access. Today a synthetic network is used and the resident is asked about supply time.</td></tr>
+    <tr><td><b>WNTR</b> (US EPA, open source)</td><td>Hydraulic simulation</td><td>Free (BSD licence). Results pre-computed so the app starts on any CPU; graph fallback built in.</td></tr>
+    <tr><td><b>Household-to-connection mapping</b></td><td>Knowing which junction a resident is on</td><td>Assumed from registration today; a real deployment uses the board's consumer database. No authentication yet.</td></tr>
+    <tr><td><b>Gemini</b> (optional)</td><td>Better understanding of messy speech</td><td>Pay-per-use and fully optional: the keyless rules parser is the default path.</td></tr>
+  </table>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>9</span></div>
+</section>
+
+<!-- 10 REAL VS SIMULATED -->
+<section class="slide tight">
+  <p class="kicker">Where we are</p>
+  <h1>What is real, what is simulated, what is unverified.</h1>
+  <div class="cols3">
+    <div class="card"><h2>Real and working</h2><ul><li>Browser voice in and out (te / hi / en)</li><li>Trilingual keyless parser, negation, corrections, "don't know"</li><li>Spoken read-back and voice confirmation</li><li>Supply-time check and diagnostic gates</li><li>Information-gain questioning</li><li>Operator console and two-device sync</li><li>Docker, no API keys, 127 tests</li></ul></div>
+    <div class="card"><h2>Simulated</h2><ul><li>The pipe network ("Jal Colony": 30 junctions, 32 pipes)</li><li>The failure scenarios (WNTR, pre-computed)</li><li>The injected demo fault</li><li>Demo resident answers, always labelled SIMULATED</li><li>Households, names and the resident-noise model</li></ul></div>
+    <div class="card"><h2>Not yet verified</h2><ul><li>Speech accuracy with real residents, accents, noise and phone microphones</li><li>Native-speaker review of Hindi / Telugu prompts</li><li>Any field accuracy or real utility network</li><li>Multiple simultaneous faults (single-fault model today)</li></ul></div>
+  </div>
+  <p style="margin-top:18px" class="muted">No real telephone calls, no municipal integration and no field results are claimed.</p>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>10</span></div>
+</section>
+
+<!-- 11 LAUNCH PLAN -->
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h1>From prototype to a supervised pilot with one water-board section.</h1>
+  <div class="cols3" style="gap:26px">
+    <div class="phase"><h2>Phase 1 · Validate with people</h2><ul>
+      <li>Native-speaker review of every Telugu / Hindi prompt.</li>
+      <li>Usability sessions with residents of one colony: can they report, confirm and correct by voice?</li>
+      <li>Measure speech-recognition errors on real phones; compare browser ASR with a self-hosted Indic model.</li></ul></div>
+    <div class="phase"><h2>Phase 2 · Shadow pilot</h2><ul>
+      <li>Partner with one water-board section; load its EPANET / GIS network and supply schedule.</li>
+      <li>Add IVR and WhatsApp voice-note callbacks so feature-phone users can take part.</li>
+      <li>Run in shadow mode: JalTrace recommends, crews work as usual, and we compare its recommendation with what crews find on site.</li></ul></div>
+    <div class="phase"><h2>Phase 3 · Decision support</h2><ul>
+      <li>Calibrate the noise model and gate thresholds on pilot data.</li>
+      <li>Operators use recommendations to order inspections, still with a person deciding.</li>
+      <li>Then extend to more sections and to other networks residents notice (power feeders, sewer overflows).</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <p style="margin:0"><b>Success measures for the pilot:</b> share of recommendations confirmed on site · crew inspections per incident · time from first complaint to fault found · resident completion rate for the voice flow · how often the system holds or asks for review. <b>Guardrails:</b> consent before any call, minimal data kept (no voice recordings stored by default), compliance with India's Digital Personal Data Protection Act, 2023.</p>
+  </div>
+  <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>11</span></div>
+</section>
+
+<!-- 12 CLOSE -->
+<section class="slide title-slide">
+  <h1 style="font-size:76px"><svg class="drop" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z"/></svg>JalTrace</h1>
+  <p class="tagline">Every voice is a sensor. Ask the right household next.</p>
+  <ul style="font-size:21px;margin-top:10px">
+    <li>Residents speak in their own language; nothing counts until they confirm it.</li>
+    <li>JalTrace asks the household whose answer matters most, by voice.</li>
+    <li>Operators get the pipe group to inspect first, or an honest "not yet, and here is why".</li>
+  </ul>
+  <p style="margin-top:22px;font-size:19px"><b>What we need next:</b> a water-board section willing to share a network model and supply schedule for a shadow pilot, and resident volunteers for voice testing in Telugu and Hindi.</p>
+  <p class="muted" style="font-size:17px">github.com/Charannoo/jaltrace · docker compose up · no API keys required</p>
+</section>
+
+</body>
+</html>

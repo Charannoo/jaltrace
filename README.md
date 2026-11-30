@@ -14,6 +14,8 @@ JalTrace turns spoken water complaints into **confirmed diagnostic evidence**. A
 
 ---
 
+Pitch deck: [`docs/pitch/JalTrace_pitch_deck.pdf`](docs/pitch/JalTrace_pitch_deck.pdf) (source: `docs/pitch/deck.html`, printed with headless Chromium).
+
 ## What is real, simulated, tested and unverified
 
 | | |
