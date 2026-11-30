@@ -45,13 +45,7 @@ THANKS = {
 }
 
 # "I don't know" must be checked before yes/no: "पता नहीं" contains "नहीं".
-DONT_KNOW = [
-    r"\bi? ?(?:do ?n'?t|dont|do not) know\b", r"\bnot sure\b", r"\bno idea\b", r"\bcan'?t say\b",
-    r"\bunsure\b", r"\bmaybe\b", r"\bnot certain\b",
-    r"पता नहीं", r"मालूम नहीं", r"पता नही", r"शायद", r"कह नहीं सकत",
-    r"\bpata nahi?n?\b", r"\bmaloom nahi\b", r"\bmalum nahi\b", r"\bshayad\b",
-    r"తెలియదు", r"తెలీదు", r"చెప్పలేను", r"ఏమో", r"\bteliyadu\b", r"\btheliyadu\b", r"\btelidu\b", r"\bemo\b",
-]
+DONT_KNOW = parser.DONT_KNOW
 # Indic scripts have combining vowel signs, so no \b after them.
 YES = [
     r"^(?:yes|yeah|yep|yup|ya|correct|right|that'?s right|sure|ok|okay|true)\b",

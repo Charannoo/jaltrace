@@ -20,7 +20,7 @@ JalTrace turns spoken water complaints into **confirmed diagnostic evidence**. A
 |---|---|
 | **Real (works in the prototype)** | Browser speech recognition (Web Speech API, te-IN / hi-IN / en-IN) and speech synthesis; keyless trilingual parser (+ optional Gemini); spoken read-back and voice / tap / text confirmation; supply-time question; one current observation per household with posterior recomputed from the prior; diagnostic gates; expected-information-gain questioning; two-device sync (operator laptop + resident phone on the same session). |
 | **Simulated** | The pipe network (*Jal Colony*); the failure scenarios (WNTR hydraulics, pre-computed); the hidden injected fault in demo mode; **simulated resident answers** (demo button and *Auto-investigate*), which are always labelled SIMULATED; households and names; the resident-noise model used in the benchmark. |
-| **Tested (automated)** | 109 pytest tests: parser, negation, confirmation / correction / "don't know" replies, evidence integrity (duplicates, replacement, order-independence), supply-time holds, all-normal abstention, conflict review, candidate groups, source labelling, no auto-reveal, end-to-end API flow without keys. JavaScript syntax check. Docker Compose start without `.env` (see *Verification*). |
+| **Tested (automated)** | 127 pytest tests: parser, negation, leading "no" answers, "don't know" inside a complaint, confirmation / correction / "don't know" replies, evidence integrity (duplicates, replacement, order-independence), supply-time holds, all-normal abstention, conflict review, candidate groups, source labelling, no auto-reveal, end-to-end API flow without keys. JavaScript syntax check. Docker Compose start without `.env` (see *Verification*). |
 | **Not verified** | Speech recognition accuracy on real residents, accents, noise or phone microphones; quality of the Hindi / Telugu read-back wording with native speakers; Telugu / Hindi TTS voice availability on judges' devices; any field accuracy; behaviour on a real utility network; multiple simultaneous faults. |
 | **Planned (Round 3)** | See *Roadmap*. Nothing in the roadmap is implemented. |
 
@@ -147,12 +147,12 @@ All optional. Every variable is listed in `.env.example`.
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-pytest -q                 # 109 tests
+pytest -q                 # 127 tests
 python -m app.benchmark   # info-gain vs random questioning, with gates
 node --check ../frontend/app.js
 ```
 
-Verified on 2026-11-30 on Linux x86_64 (Arch, Python 3.12, Docker 29.9.3 / Compose 5.7.0): `pytest` 109 passed; a fresh clone of this repository with no `.env` and no keys builds and starts with `docker compose up --build`; the container reports healthy, `/api/config` reports "key not set", and an end-to-end API incident reaches a recommendation. The test suite also passed on macOS arm64.
+Verified on 2026-11-30 on Linux x86_64 (Arch, Python 3.12, Docker 29.9.3 / Compose 5.7.0): `pytest` 127 passed; a fresh clone of this repository with no `.env` and no keys builds and starts with `docker compose up --build`; the container reports healthy, `/api/config` reports "key not set", and an end-to-end API incident reaches a recommendation. The test suite also passed on macOS arm64.
 
 **Manual checks still required (they cannot be automated here):** speaking into a real microphone in te-IN / hi-IN / en-IN; hearing the read-back; answering yes / no / a correction by voice; the microphone-blocked message; the "no Telugu voice installed" message on a device without that voice; two-device sync over HTTPS.
 

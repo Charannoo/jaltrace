@@ -123,3 +123,11 @@ def test_correction_by_voice_reply():
     r = client.post("/api/confirm", json={"session": sid, "draft_id": d["draft_id"], "decision": "correct",
                                           "state": "low", "supply_expected": "yes"}).json()
     assert r["event"]["state"] == "low" and r["event"]["corrected"] is True and r["event"]["said_state"] == "none"
+
+
+def test_dont_know_inside_a_real_complaint_is_still_a_report():
+    sid = "dk-report"
+    client.post("/api/session/reset", json={"session": sid, "true_fault": None})
+    r = client.post("/api/interpret", json={"session": sid, "household": "H-L0-2-A", "source": "live_voice",
+                                            "text": "पता नहीं कब से, पर पानी बिल्कुल नहीं आ रहा"}).json()
+    assert r["kind"] == "draft" and r["draft"]["state"] == "none"

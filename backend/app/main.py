@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import dialogue, llm
+from . import dialogue, llm, parser
 from .inference import (CONFLICT_FRACTION, CONVERGENCE, MAX_CONFLICTS, MIN_HOUSEHOLDS, QUESTION, Engine,
                         Session, entropy)
 from .network import build_colony, load_or_compute
@@ -165,7 +165,9 @@ def interpret(body: InterpretIn):
     h = _household(body.household)
     with s.lock:
         src, forced = _source(s, body.household, body.text, body.source)
-    if dialogue.is_dont_know(body.text):
+    rules = parser.parse(body.text)
+    # "I don't know" on its own is logged; "I don't know since when, but no water" is a report.
+    if dialogue.is_dont_know(body.text) and rules["state"] is None and not rules["muddy"]:
         with s.lock:
             s.record_unknown(body.household, text=body.text.strip(), source=src)
             snap = s.snapshot()

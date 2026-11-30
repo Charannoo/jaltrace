@@ -20,18 +20,18 @@ NONE_PATTERNS = [
     # English
     r"\bno water\b", r"\bnot coming\b", r"\bisn'?t coming\b", r"\bnot (?:getting|receiving)\b",
     r"\bno supply\b", r"\b(?:tap|taps) (?:is |are )?dry\b", r"\bdry tap", r"\bnothing (?:is )?coming\b",
-    r"\bnot at all\b", r"\bzero water\b", r"\bcompletely stopped\b", r"\bno,? no\b", r"^\s*no\b",
+    r"\bnot at all\b", r"\bzero water\b", r"\bcompletely stopped\b",
     r"\bwater (?:has )?stopped\b", r"\bnot a drop\b",
     # Hindi (Devanagari)
-    r"पानी नहीं", r"नहीं आ रहा", r"नहीं आया", r"बिल्कुल नहीं", r"बिलकुल नहीं", r"बंद है", r"^\s*नहीं",
+    r"पानी नहीं", r"नहीं आ रहा", r"नहीं आया", r"बिल्कुल नहीं", r"बिलकुल नहीं", r"बंद है",
     # Hinglish
     r"\bpaani nahi\b", r"\bpani nahi\b", r"\bnahi aa raha\b", r"\bnahin aa raha\b", r"\bbilkul nahi\b",
-    r"\bnahi aaya\b", r"^\s*nahi\b", r"^\s*nahin\b", r"\bband hai\b",
+    r"\bnahi aaya\b", r"\bband hai\b",
     # Telugu
-    r"రావడం లేదు", r"రావట్లేదు", r"రాలేదు", r"అసలు రావ", r"నీళ్లు లేవు", r"నీరు లేదు", r"^\s*లేదు",
+    r"రావడం లేదు", r"రావట్లేదు", r"రాలేదు", r"అసలు రావ", r"నీళ్లు లేవు", r"నీరు లేదు",
     r"ఆగిపోయ",
     # Tenglish
-    r"\braavatledu\b", r"\bravatledu\b", r"\braledu\b", r"\bneellu levu\b", r"^\s*ledu\b",
+    r"\braavatledu\b", r"\bravatledu\b", r"\braledu\b", r"\bneellu levu\b",
 ]
 
 LOW_PATTERNS = [
@@ -68,6 +68,21 @@ SINCE_PATTERNS = [
     (r"(\d+)\s*(?:days?|din|दिन|రోజులు|రోజుల)", lambda m: f"for {m.group(1)} days"),
 ]
 
+# A bare leading "no" / "नहीं" / "లేదు" answers the question ("is water coming?").
+# It only means "no water" when nothing else in the sentence says how the water is:
+# "No, it's very weak" is low pressure, "nahi, theek hai" is normal.
+LEADING_NO = [r"^\s*no\b", r"\bno,? no\b", r"^\s*नहीं", r"^\s*nahi\b", r"^\s*nahin\b", r"^\s*లేదు", r"^\s*ledu\b"]
+
+# "I don't know (when it started)" is not a report by itself, and "पता नहीं" must not be
+# read as "नहीं" (no). These phrases are removed before scanning for the flow state.
+DONT_KNOW = [
+    r"\bi? ?(?:do ?n'?t|dont|do not) know\b", r"\bnot sure\b", r"\bno idea\b", r"\bcan'?t say\b",
+    r"\bunsure\b", r"\bmaybe\b", r"\bnot certain\b",
+    r"पता नहीं", r"मालूम नहीं", r"पता नही", r"शायद", r"कह नहीं सकत",
+    r"\bpata nahi?n?\b", r"\bmaloom nahi\b", r"\bmalum nahi\b", r"\bshayad\b",
+    r"తెలియదు", r"తెలీదు", r"చెప్పలేను", r"ఏమో", r"\bteliyadu\b", r"\btheliyadu\b", r"\btelidu\b", r"\bemo\b",
+]
+
 # Negated complaints mean "water is fine". These are removed from the text
 # before the none/low scan, so "no problem" is not read as "no (water)" and
 # "pressure is not low" is not read as "low".
@@ -84,6 +99,7 @@ _compiled = {
     for name, pats in {
         "none": NONE_PATTERNS, "low": LOW_PATTERNS,
         "normal": NORMAL_PATTERNS, "muddy": MUDDY_PATTERNS, "negated": NEGATED_COMPLAINT,
+        "leading_no": LEADING_NO, "dont_know": DONT_KNOW,
     }.items()
 }
 
@@ -108,16 +124,21 @@ def detect_language(text: str) -> str:
 
 def parse(text: str) -> dict:
     t = normalise(text)
-    negated = _hits("negated", t)
     scan = t
+    for p in _compiled["dont_know"]:
+        scan = p.sub(" ", scan)
+    negated = _hits("negated", scan)
     for p in _compiled["negated"]:
         scan = p.sub(" ", scan)
     scan = re.sub(r"^[\s,.!?]+", "", scan)
     none_h, low_h, norm_h = _hits("none", scan), _hits("low", scan), _hits("normal", scan) + negated
+    lead_h = _hits("leading_no", scan)
     muddy_h = _hits("muddy", t)
 
     if none_h:
         state, matched = "none", none_h
+    elif lead_h and not (low_h or norm_h):
+        state, matched = "none", lead_h
     elif low_h:
         state, matched = "low", low_h
     elif norm_h:

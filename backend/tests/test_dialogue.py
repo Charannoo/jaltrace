@@ -66,3 +66,19 @@ def test_readback_and_supply_prompts_exist(lang, state):
     assert dialogue.readback(lang, state, False)
     assert dialogue.readback(lang, None, True)
     assert dialogue.SUPPLY_QUESTION[lang]
+
+
+@pytest.mark.parametrize("text,state", [
+    # a bare leading "no" answers the question; the rest of the sentence says how the water is
+    ("No, water is fine", "normal"), ("No, it's coming normally", "normal"), ("nahi, theek hai", "normal"),
+    ("లేదు, నీళ్లు బాగానే వస్తున్నాయి", "normal"), ("No, it is very weak", "low"),
+    ("no no, nothing is coming", "none"), ("no", "none"), ("नहीं", "none"), ("లేదు", "none"), ("nahi", "none"),
+    # "I don't know (since when)" must not swallow the actual report
+    ("maybe since morning, but no water at all", "none"),
+    ("I don't know when it started, but the tap is dry", "none"),
+    ("पता नहीं कब से, पर पानी बिल्कुल नहीं आ रहा", "none"),
+    ("no idea why, water is very weak", "low"),
+    ("I don't know", None), ("पता नहीं", None), ("తెలియదు", None),
+])
+def test_leading_no_and_dont_know_in_reports(text, state):
+    assert parser.parse(text)["state"] == state
