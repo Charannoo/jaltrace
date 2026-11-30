@@ -152,7 +152,7 @@ python -m app.benchmark   # info-gain vs random questioning, with gates
 node --check ../frontend/app.js
 ```
 
-Verified on 2026-11-30 (macOS arm64, Python 3.12): `pytest` 109 passed; `docker compose up --build` with no `.env` and no keys starts, `/api/health` is OK and `/api/config` reports "key not set".
+Verified on 2026-11-30 on Linux x86_64 (Arch, Python 3.12, Docker 29.9.3 / Compose 5.7.0): `pytest` 109 passed; a fresh clone of this repository with no `.env` and no keys builds and starts with `docker compose up --build`; the container reports healthy, `/api/config` reports "key not set", and an end-to-end API incident reaches a recommendation. The test suite also passed on macOS arm64.
 
 **Manual checks still required (they cannot be automated here):** speaking into a real microphone in te-IN / hi-IN / en-IN; hearing the read-back; answering yes / no / a correction by voice; the microphone-blocked message; the "no Telugu voice installed" message on a device without that voice; two-device sync over HTTPS.
 
