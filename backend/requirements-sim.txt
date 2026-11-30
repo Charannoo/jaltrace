@@ -1,4 +1,4 @@
 # Hydraulic simulator. Only needed to (re)compute failure scenarios;
 # results are pre-computed in app/data/scenarios.json.
 wntr==1.5.0
-six>=1.16
+six==1.17.0

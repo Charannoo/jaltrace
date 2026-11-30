@@ -1,6 +1,8 @@
+# Exact versions verified with `docker compose up --build` on 2026-11-30.
 fastapi==0.115.6
 uvicorn==0.32.1
-numpy>=1.26
-pandas>=2.1
-scipy>=1.11
-networkx>=3.2
+pydantic==2.14.4
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+networkx==3.7
