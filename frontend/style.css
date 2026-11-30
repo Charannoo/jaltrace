@@ -147,3 +147,63 @@ body.view-operator .grid { grid-template-columns: 1fr 380px; }
   #map { min-height: 360px; }
   body.view-operator .grid { grid-template-columns: 1fr; }
 }
+
+/* ---------------------------------------------------------------- round 2: evidence integrity */
+.tag2 { color: var(--muted); }
+.synthetic { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #FCD34D;
+  border: 1px solid rgba(245,158,11,.55); background: rgba(245,158,11,.08); border-radius: 6px; padding: 4px 9px; white-space: nowrap; }
+.synthetic.small { font-size: 9.5px; padding: 2px 6px; margin-left: 6px; vertical-align: 2px; letter-spacing: 1px; }
+.badge.demo-on { color: #FCD34D; border-color: rgba(245,158,11,.45); }
+#map .watermark { fill: #FCD34D; fill-opacity: .55; font-size: 12px; letter-spacing: 1.5px; font-weight: 600; }
+#map .node.held { fill: var(--void); stroke: var(--low); stroke-width: 2.5; stroke-dasharray: 3 3; }
+.lg.held { border: 2px dashed var(--low); background: transparent; }
+
+/* source badges: live voice / typed / simulated are always visually distinct */
+.src { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; border-radius: 4px;
+  padding: 1px 6px; margin: 0 3px; vertical-align: 1px; border: 1px solid; }
+.src.live_voice { color: #86EFAC; border-color: rgba(134,239,172,.5); background: rgba(34,197,94,.1); }
+.src.typed { color: #C4B5FD; border-color: rgba(196,181,253,.5); background: rgba(124,58,237,.12); }
+.src.simulated { color: #FCD34D; border-color: rgba(252,211,77,.55); background: repeating-linear-gradient(135deg, rgba(245,158,11,.14) 0 4px, transparent 4px 8px); }
+.tagx { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; margin-right: 4px; background: var(--void); color: var(--muted); border: 1px solid var(--line); }
+.tagx.ok { color: #86EFAC; border-color: rgba(134,239,172,.4); }
+.tagx.hold { color: #FCD34D; border-color: rgba(252,211,77,.45); }
+
+/* resident dialogue */
+.step-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.capnote { font-size: 12px; line-height: 1.4; color: #FCD34D; border: 1px solid rgba(245,158,11,.4); background: rgba(245,158,11,.07); border-radius: 10px; padding: 8px 10px; }
+.dialog { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: var(--panel2); }
+.fields { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 12px; }
+.fields dt { color: var(--muted); }
+.fields dd { margin: 0; }
+.readback { margin: 0; font-size: 14px; line-height: 1.45; }
+.confirm-row, .correct-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.confirm-row small, .correct-row small { color: var(--muted); font-size: 10px; margin-left: 3px; }
+.supply { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+
+/* operator status */
+.card.status { border-left: 4px solid var(--line); }
+.status-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.card.status.st-investigating { border-left-color: var(--violet2); }
+.card.status.st-recommend { border-left-color: var(--none); }
+.card.status.st-recommend .status-title { color: #FCA5A5; }
+.card.status.st-held, .card.status.st-review { border-left-color: var(--low); }
+.card.status.st-held .status-title, .card.status.st-review .status-title { color: #FCD34D; }
+.card.status.st-no_fault { border-left-color: var(--water); }
+.checks { list-style: none; padding: 0; margin: 8px 0 0; font-size: 12px; display: grid; gap: 2px; }
+.checks .ok { color: #86EFAC; } .checks .no { color: var(--muted); }
+.counts { margin: 6px 0 0; font-size: 12px; line-height: 1.8; }
+.suspects .members { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.feed li.held { border-left-color: var(--low); }
+.feed li.rejected, .feed li.unknown { border-left-style: dashed; }
+.card.quality { border-color: rgba(161,98,7,.6); }
+.banner.abstain { border-color: var(--low); box-shadow: 0 0 30px rgba(245,158,11,.2); }
+.banner .sub2 { color: var(--muted); font-size: 12px; }
+.card > .sub { margin-bottom: 8px; }
+.field select { width: 100%; min-width: 0; }
+body.view-resident .grid { grid-template-columns: minmax(0, 420px); }
+@media (max-width: 520px) {
+  .grid { padding: 8px 16px; }
+  .topbar { padding: 10px 16px; }
+  .badges { min-width: 0; }
+  .badge { white-space: normal; }
+}

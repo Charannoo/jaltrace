@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>JalTrace · Every voice is a sensor</title>
-  <meta name="description" content="Voice-first water network fault localisation: residents speak, JalTrace finds the broken pipe." />
+  <meta name="description" content="Voice-first water fault triage: residents speak and confirm, JalTrace asks the right household next and recommends which pipe group to inspect first." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z' fill='%2322D3EE'/></svg>" />
   <link rel="stylesheet" href="/static/style.css" />
 </head>
@@ -14,21 +14,23 @@
       <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><path d="M16 3C11 11 7 15 7 20a9 9 0 0 0 18 0c0-5-4-9-9-17z"/></svg>
       <div>
         <h1>JalTrace</h1>
-        <p class="tag">Every voice is a sensor</p>
+        <p class="tag">Every voice is a sensor · <span class="tag2">Ask the right household next</span></p>
       </div>
     </div>
+    <span class="synthetic" title="Jal Colony is a simulated 30-junction network built for this prototype. It is not a real utility's pipe network.">Synthetic network</span>
     <div class="badges">
+      <span class="badge" id="modeBadge" title="Incident mode">mode…</span>
       <span class="badge" id="engineBadge" title="Hydraulic engine">engine…</span>
       <span class="badge" id="aiBadge" title="Speech understanding">parser…</span>
     </div>
     <div class="demo">
-      <label for="scenarioSel" class="sr">Demo scenario</label>
+      <label for="scenarioSel" class="sr">Incident mode</label>
       <select id="scenarioSel">
-        <option value="random">Demo: random hidden pipe failure</option>
-        <option value="">Live mode: no hidden fault</option>
+        <option value="">Live mode: real reports only, no hidden fault</option>
+        <option value="random" selected>Demo: inject a random hidden fault</option>
       </select>
       <button id="startBtn" class="btn primary">Start incident</button>
-      <button id="revealBtn" class="btn ghost" title="Show the hidden true fault">Reveal truth</button>
+      <button id="revealBtn" class="btn ghost" title="Show the hidden injected fault (demo only)">Reveal injected fault</button>
     </div>
   </header>
 
@@ -40,21 +42,23 @@
           <span class="dot"></span><span>JalTrace · resident</span>
         </div>
         <label class="field">
-          <span>Speaking as</span>
+          <span>Speaking as (registered household)</span>
           <select id="householdSel"></select>
         </label>
         <div class="who" id="whoCard"></div>
 
         <div class="call hidden" id="callCard" role="alert">
-          <div class="call-top"><span class="ring"></span> Incoming voice question from your water board</div>
+          <div class="call-top"><span class="ring"></span> Voice question from your water board</div>
           <p class="question" id="questionText"></p>
           <div class="call-actions">
             <button class="btn ghost small" id="replayBtn">🔊 Replay</button>
-            <button class="btn ghost small" id="simBtn" title="For judges without a second person: answer as this resident would, given the hidden fault">Auto-answer (judge mode)</button>
+            <button class="btn ghost small" id="simBtn" title="Demo only: answer as this resident would if the hidden injected fault were real. Recorded as SIMULATED.">Simulated answer (demo)</button>
           </div>
         </div>
 
-        <button class="mic" id="micBtn" aria-label="Hold to speak">
+        <div class="capnote hidden" id="capNote" role="status"></div>
+
+        <button class="mic" id="micBtn" aria-label="Tap to speak">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg>
         </button>
         <p class="mic-hint" id="micHint">Tap and tell us about your water</p>
@@ -63,8 +67,37 @@
           <button data-lang="hi" class="lang">हिंदी</button>
           <button data-lang="en" class="lang">English</button>
         </div>
+
+        <div class="step-label">1 · What you said <span id="srcBadge"></span></div>
         <div class="transcript" id="transcript" aria-live="polite"></div>
-        <div class="understood" id="understood"></div>
+
+        <div class="dialog hidden" id="dialog" aria-live="polite">
+          <div class="step-label">2 · What JalTrace understood</div>
+          <dl class="fields" id="fields"></dl>
+          <p class="readback" id="readback"></p>
+          <div class="confirm-row" id="confirmRow">
+            <button class="btn primary small" data-act="confirm" id="yesBtn">Yes, correct</button>
+            <button class="btn ghost small" data-act="reject" id="noBtn">No</button>
+            <button class="btn ghost small" data-act="unknown" id="dkBtn">I don't know</button>
+          </div>
+          <div class="correct-row" id="correctRow">
+            <span class="muted">Correct it:</span>
+            <button class="btn ghost small" data-state="none" id="cNone">No water</button>
+            <button class="btn ghost small" data-state="low" id="cLow">Low pressure</button>
+            <button class="btn ghost small" data-state="normal" id="cNormal">Normal</button>
+          </div>
+          <div class="supply hidden" id="supplyBox">
+            <div class="step-label">3 · Is water normally supplied now?</div>
+            <p class="readback" id="supplyQ"></p>
+            <div class="confirm-row">
+              <button class="btn primary small" data-supply="yes" id="sYes">Yes</button>
+              <button class="btn ghost small" data-supply="no" id="sNo">No</button>
+              <button class="btn ghost small" data-supply="unsure" id="sUnsure">Not sure</button>
+            </div>
+          </div>
+        </div>
+        <div class="understood" id="understood" aria-live="polite"></div>
+
         <div class="chips" id="chips"></div>
         <form class="typed" id="typedForm">
           <input id="typedInput" placeholder="Or type what you would say…" autocomplete="off" />
@@ -76,12 +109,13 @@
     <!-- MAP -->
     <section class="panel mapwrap" aria-label="Network map">
       <div class="map-head">
-        <h2>Jal Colony distribution network</h2>
+        <h2>Jal Colony distribution network <span class="synthetic small">Synthetic</span></h2>
         <div class="legend">
           <span><i class="lg none"></i>No water</span>
           <span><i class="lg low"></i>Low pressure</span>
           <span><i class="lg normal"></i>Normal</span>
-          <span><i class="lg heat"></i>Likely fault</span>
+          <span><i class="lg held"></i>Held</span>
+          <span><i class="lg heat"></i>Model-estimated fault likelihood</span>
           <span><i class="lg ask"></i>Ask next</span>
         </div>
       </div>
@@ -92,35 +126,50 @@
     <!-- OPERATOR -->
     <section class="panel operator" aria-label="Operator console">
       <h2>Operator console</h2>
+
+      <div class="card status" id="statusCard">
+        <div class="status-title" id="statusTitle">Waiting for a confirmed report</div>
+        <p class="sub" id="statusDetail"></p>
+        <ul class="checks" id="checks"></ul>
+      </div>
+
       <div class="meter">
-        <div class="meter-top"><span>Uncertainty</span><b id="bits">–</b></div>
+        <div class="meter-top"><span>Model uncertainty</span><b id="bits">–</b></div>
         <div class="bar"><div id="bitsBar"></div></div>
         <p class="sub" id="hypText">–</p>
+        <p class="counts" id="counts"></p>
       </div>
 
       <div class="card ask" id="askCard">
-        <h3>Whom to ask next</h3>
-        <div id="askBody" class="muted">Waiting for the first voice report…</div>
+        <h3>Ask the right household next</h3>
+        <div id="askBody" class="muted">Waiting for a confirmed abnormal report…</div>
         <div class="row">
           <button class="btn primary" id="callBtn" disabled>📞 Ask by voice</button>
-          <button class="btn ghost" id="autoBtn" disabled title="Keep asking the most informative household until the fault is found">Auto-investigate</button>
+          <button class="btn ghost" id="autoBtn" disabled title="Demo only: keep asking the most informative household and answer with SIMULATED residents">Auto-investigate (simulated)</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>Most likely failures</h3>
+        <h3>Candidate pipe groups</h3>
+        <p class="sub">Model-estimated confidence, not verified certainty.</p>
         <ol id="suspects" class="suspects"></ol>
       </div>
 
+      <div class="card quality hidden" id="qualityCard">
+        <h3>Water quality warnings</h3>
+        <p class="sub">Muddy or smelly water is flagged for the operator. It is not used to locate the fault.</p>
+        <ul id="quality" class="feed"></ul>
+      </div>
+
       <div class="card">
-        <h3>Voice reports</h3>
+        <h3>Evidence log</h3>
         <ul id="feed" class="feed"><li class="muted">No reports yet.</li></ul>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    Water network simulated with WNTR (US EPA) · Speech via your browser · Runs without API keys ·
+    Synthetic Jal Colony network simulated with WNTR (US EPA) · Speech recognition and synthesis via your browser · Runs without API keys ·
     <a href="/docs" target="_blank" rel="noopener">API</a>
   </footer>
   <script src="/static/app.js"></script>

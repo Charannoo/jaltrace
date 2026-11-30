@@ -68,11 +68,22 @@ SINCE_PATTERNS = [
     (r"(\d+)\s*(?:days?|din|दिन|రోజులు|రోజుల)", lambda m: f"for {m.group(1)} days"),
 ]
 
+# Negated complaints mean "water is fine". These are removed from the text
+# before the none/low scan, so "no problem" is not read as "no (water)" and
+# "pressure is not low" is not read as "low".
+NEGATED_COMPLAINT = [
+    r"\bno (?:problem|issue|complaint|trouble)s?\b", r"\bnothing wrong\b",
+    r"\b(?:pressure )?(?:is )?not (?:low|weak|bad|slow)\b", r"\bnot a problem\b",
+    r"कोई (?:दिक्कत|समस्या|परेशानी|प्रॉब्लम) नहीं", r"(?:दिक्कत|समस्या|परेशानी) नहीं",
+    r"\b(?:koi )?(?:dikkat|problem|samasya|pareshani) nahi?n?\b",
+    r"(?:ఏ )?సమస్య(?:ా)? లేదు", r"ఇబ్బంది లేదు", r"\b(?:samasya|problem|ibbandi) ledu\b",
+]
+
 _compiled = {
     name: [re.compile(p, re.IGNORECASE) for p in pats]
     for name, pats in {
         "none": NONE_PATTERNS, "low": LOW_PATTERNS,
-        "normal": NORMAL_PATTERNS, "muddy": MUDDY_PATTERNS,
+        "normal": NORMAL_PATTERNS, "muddy": MUDDY_PATTERNS, "negated": NEGATED_COMPLAINT,
     }.items()
 }
 
@@ -97,7 +108,12 @@ def detect_language(text: str) -> str:
 
 def parse(text: str) -> dict:
     t = normalise(text)
-    none_h, low_h, norm_h = _hits("none", t), _hits("low", t), _hits("normal", t)
+    negated = _hits("negated", t)
+    scan = t
+    for p in _compiled["negated"]:
+        scan = p.sub(" ", scan)
+    scan = re.sub(r"^[\s,.!?]+", "", scan)
+    none_h, low_h, norm_h = _hits("none", scan), _hits("low", scan), _hits("normal", scan) + negated
     muddy_h = _hits("muddy", t)
 
     if none_h:
@@ -106,10 +122,9 @@ def parse(text: str) -> dict:
         state, matched = "low", low_h
     elif norm_h:
         state, matched = "normal", norm_h
-    elif muddy_h:
-        # "water is very dirty" with no flow cue: water is arriving, but quality is bad
-        state, matched = "low", []
     else:
+        # No flow cue. "The water is muddy" says nothing about pressure, so the
+        # flow state stays unknown; muddy water is kept as a quality flag only.
         state, matched = None, []
 
     since = None

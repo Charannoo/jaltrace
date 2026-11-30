@@ -25,15 +25,21 @@ def noisy(state: str, rng: random.Random, noise: bool) -> str:
 
 
 def run(e: Engine, strategy: str, noise: bool, seed: int = 0, budget: int = 15):
+    """Returns (correct, wrong, abstained, mean reports) over every detectable scenario.
+
+    correct   = gates passed and the recommended group contains the hidden fault
+    wrong     = gates passed but the recommended group does not contain it
+    abstained = no recommendation within budget (held / review / still gathering)
+    Every simulated answer is treated as confirmed, during supply hours.
+    """
     rng = random.Random(seed)
-    used, correct = [], 0
+    used, correct, wrong = [], 0, 0
     for sid in e.expected:
         s = Session(e)
         s.reset(sid)
         exp = e.expected[sid]
         first = rng.choice([h for h in e.households if exp[h["node"]] != "normal"])
-        s.observe(first["id"], exp[first["node"]])
-        s.reports.append({"node": first["node"], "state": exp[first["node"]]})
+        s.observe(first["id"], exp[first["node"]], source="simulated", supply_expected="yes")
         n = 1
         while n < budget:
             snap = s.snapshot()
@@ -43,27 +49,31 @@ def run(e: Engine, strategy: str, noise: bool, seed: int = 0, budget: int = 15):
                 q = snap["next_ask"]
                 hid = q["household"] if q else None
             else:
-                pool = [h["id"] for h in e.households if h["id"] not in s.heard]
+                pool = [h["id"] for h in e.households if h["id"] not in s.asked]
                 hid = rng.choice(pool) if pool else None
             if not hid:
                 break
             st = noisy(exp[e.hh[hid]["node"]], rng, noise)
-            s.observe(hid, st)
-            s.reports.append({"node": e.hh[hid]["node"], "state": st})
+            s.observe(hid, st, source="simulated", supply_expected="yes")
             n += 1
         snap = s.snapshot()
-        top = snap["groups"][0]["group"]
-        correct += int(snap["converged"] and top == e.group_of[sid])
+        if snap["converged"]:
+            ok = snap["recommendation"]["group"] == e.group_of[sid]
+            correct += ok
+            wrong += not ok
         used.append(n)
-    return correct / len(e.expected), statistics.mean(used)
+    k = len(e.expected)
+    return correct / k, wrong / k, (k - correct - wrong) / k, statistics.mean(used)
 
 
 if __name__ == "__main__":
     net = build_colony()
     e = Engine(net, load_or_compute(net))
     print(f"Hypotheses: {len(e.expected)} detectable failure scenarios ({e.engine_name})")
-    print(f"{'strategy':<22}{'noise':<8}{'accuracy':<10}{'avg reports':<12}")
+    print("Gates: confidence >= 80%, >= 3 households, <= 1 contradicting report (or <= 20%)")
+    print(f"{'strategy':<12}{'noise':<8}{'correct':<10}{'wrong':<8}{'abstain':<10}{'avg reports':<12}")
     for strategy in ("infogain", "random"):
         for noise in (False, True):
-            accs, ns = zip(*(run(e, strategy, noise, seed) for seed in range(5)))
-            print(f"{strategy:<22}{str(noise):<8}{statistics.mean(accs):<10.0%}{statistics.mean(ns):<12.1f}")
+            rs = [run(e, strategy, noise, seed) for seed in range(5)]
+            c, w, a, n = (statistics.mean(x) for x in zip(*rs))
+            print(f"{strategy:<12}{str(noise):<8}{c:<10.0%}{w:<8.0%}{a:<10.0%}{n:<12.1f}")
