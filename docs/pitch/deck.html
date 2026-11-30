@@ -45,7 +45,7 @@ td b { color: var(--ghost); }
 .num { display: flex; gap: 16px; align-items: baseline; }
 .phase { border-left: 3px solid var(--violet); padding-left: 14px; }
 .phase h2 { margin-bottom: 4px; }
-.phase p, .phase li { font-size: 16px; }
+.phase p, .phase li { font-size: 15px; margin-bottom: 4px; }
 .title-slide { justify-content: center; padding-left: 110px; }
 .title-slide h1 { font-size: 92px; margin: 0; }
 .title-slide .tagline { font-size: 32px; color: var(--violet2); margin: 14px 0 8px; }
@@ -93,9 +93,9 @@ td b { color: var(--ghost); }
 </section>
 
 <!-- 3 USERS -->
-<section class="slide">
+<section class="slide tight">
   <p class="kicker">Our users</p>
-  <h1>Two users, one loop: residents speak, operators decide.</h1>
+  <h1 style="margin-bottom:14px">Two users: residents speak, operators decide.</h1>
   <div class="cols">
     <div class="card">
       <h2>Residents (the sensors)</h2>
@@ -116,6 +116,9 @@ td b { color: var(--ghost); }
         <li>Stay in control: the system recommends, a person dispatches.</li>
       </ul>
     </div>
+  </div>
+  <div class="card hl" style="margin-top:10px;padding:12px 18px">
+    <p style="margin:0;font-size:17px"><b>How many could use it.</b> Start with one city: Hyderabad's water board (HMWSSB) has about <b>14 lakh registered water connections</b> (2025 reports). Across India, over <b>15.7 crore rural households</b> now have a household tap connection under Jal Jeevan Mission (Government of India, October 2025), each run by a utility or village water committee that has to find faults. Every one of those households can report by voice; every operator team is a potential customer.</p>
   </div>
   <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>3</span></div>
 </section>
@@ -222,13 +225,13 @@ td b { color: var(--ghost); }
   <p class="kicker">What it depends on</p>
   <h1>Dependencies, costs and how each risk is handled.</h1>
   <table>
-    <tr><th style="width:24%">Dependency</th><th style="width:28%">Used for</th><th>Cost / risk and mitigation</th></tr>
-    <tr><td><b>Browser speech recognition</b> (Web Speech API, te-IN / hi-IN / en-IN)</td><td>Turning speech into text</td><td>Free, no key. Chrome sends audio to Google and needs internet; not in Firefox. Mitigation: typed and tap input; plan a self-hosted Indic ASR (e.g. AI4Bharat models) or Bhashini.</td></tr>
+    <tr><th style="width:24%">Dependency</th><th style="width:28%">Used for</th><th>Cost today · if it gets costly or stops working</th></tr>
+    <tr><td><b>Browser speech recognition</b> (Web Speech API, te-IN / hi-IN / en-IN)</td><td>Turning speech into text</td><td>Free, no key. Chrome sends audio to Google and needs internet. If it is withdrawn or limited: typing and tapping keep working today, and we switch to a self-hosted open Indic ASR model (e.g. AI4Bharat) or Bhashini.</td></tr>
     <tr><td><b>Browser speech synthesis</b></td><td>Speaking questions and read-backs</td><td>Free. Telugu / Hindi voices are missing on some devices; detected and announced, text always shown. Production: IVR prompts recorded or synthesised server-side.</td></tr>
     <tr><td><b>Utility network model</b> (EPANET / GIS) and <b>supply schedule</b></td><td>Simulating real failures; knowing when water is due</td><td>The biggest dependency for real use: needs a water-board partner and data access. Today a synthetic network is used and the resident is asked about supply time.</td></tr>
-    <tr><td><b>WNTR</b> (US EPA, open source)</td><td>Hydraulic simulation</td><td>Free (BSD licence). Results pre-computed so the app starts on any CPU; graph fallback built in.</td></tr>
+    <tr><td><b>WNTR</b> (US EPA, open source)</td><td>Hydraulic simulation</td><td>Free, open source (BSD). If it stopped being maintained, results are pre-computed and a graph fallback is built in; EPANET itself is also open.</td></tr>
     <tr><td><b>Household-to-connection mapping</b></td><td>Knowing which junction a resident is on</td><td>Assumed from registration today; a real deployment uses the board's consumer database. No authentication yet.</td></tr>
-    <tr><td><b>Gemini</b> (optional)</td><td>Better understanding of messy speech</td><td>Pay-per-use and fully optional: the keyless rules parser is the default path.</td></tr>
+    <tr><td><b>Gemini</b> (optional)</td><td>Better understanding of messy speech</td><td>Pay-per-use and fully optional. If it gets costly or goes away, nothing breaks: the keyless rules parser is already the default.</td></tr>
   </table>
   <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>9</span></div>
 </section>
@@ -247,10 +250,10 @@ td b { color: var(--ghost); }
 </section>
 
 <!-- 11 LAUNCH PLAN -->
-<section class="slide">
+<section class="slide tight">
   <p class="kicker">Launch plan</p>
   <h1>From prototype to a supervised pilot with one water-board section.</h1>
-  <div class="cols3" style="gap:26px">
+  <div class="cols3" style="gap:24px">
     <div class="phase"><h2>Phase 1 · Validate with people</h2><ul>
       <li>Native-speaker review of every Telugu / Hindi prompt.</li>
       <li>Usability sessions with residents of one colony: can they report, confirm and correct by voice?</li>
@@ -264,8 +267,9 @@ td b { color: var(--ghost); }
       <li>Operators use recommendations to order inspections, still with a person deciding.</li>
       <li>Then extend to more sections and to other networks residents notice (power feeders, sewer overflows).</li></ul></div>
   </div>
-  <div class="card" style="margin-top:20px">
-    <p style="margin:0"><b>Success measures for the pilot:</b> share of recommendations confirmed on site · crew inspections per incident · time from first complaint to fault found · resident completion rate for the voice flow · how often the system holds or asks for review. <b>Guardrails:</b> consent before any call, minimal data kept (no voice recordings stored by default), compliance with India's Digital Personal Data Protection Act, 2023.</p>
+  <div class="card" style="margin-top:12px;padding:11px 18px">
+    <p style="margin:0 0 6px;font-size:15px"><b>Reaching first users:</b> the water board is the channel. Residents meet JalTrace through the board's existing complaint call centre and WhatsApp number, plus resident welfare associations and colony WhatsApp groups in the pilot section. <b>Growth:</b> one section, then the whole board, then other city boards and Jal Jeevan Mission village schemes; the engine is network-agnostic, so each new utility mainly needs its network model.</p>
+    <p style="margin:0;font-size:15px"><b>Success measures for the pilot:</b> share of recommendations confirmed on site · crew inspections per incident · time from first complaint to fault found · resident completion rate for the voice flow · how often the system holds or asks for review. <b>Guardrails:</b> consent before any call, minimal data kept (no voice recordings stored by default), compliance with India's Digital Personal Data Protection Act, 2023.</p>
   </div>
   <div class="foot"><span>JalTrace · Build for Bharat Round 2</span><span>11</span></div>
 </section>
