@@ -287,7 +287,7 @@
   }
   function selectHousehold(id) {
     if (!HH[id]) return;
-    if (currentHH !== id) clearDialog();
+    if (currentHH !== id) { clearDialog(); if (currentHH) hint("Tap and tell us about your water"); }
     currentHH = id;
     $("#householdSel").value = id;
     const h = HH[id];
