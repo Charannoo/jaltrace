@@ -187,9 +187,6 @@ Verified on 2026-11-30 on Linux x86_64 (Arch, Python 3.12, Docker 29.9.3 / Compo
 - Self-hosted Indic speech recognition for privacy and offline resilience.
 - Native-speaker review of all prompts; field pilot with a water board.
 
-## Live deployment (optional)
-
-`render.yaml` deploys the same Docker image on Render (free tier). The container listens on `$PORT`. Browser microphones require **HTTPS** on non-localhost URLs.
 
 ## License
 
